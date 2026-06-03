@@ -1,0 +1,15 @@
+# --- Source & build artifacts (not part of the published website) ---
+Roadmap.pptx
+build_map.py
+gen_mapdata.py
+iranjson.json
+_map_built.json
+unpacked/
+
+# Editor / tooling
+.claude/
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store
