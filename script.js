@@ -139,63 +139,45 @@
 
     // Slide boundaries for title management (lazy — evaluated after layout)
     const slideBounds = () => {
-      const todayEl     = document.getElementById('today');
-      const hrEl        = document.getElementById('hr');
-      const financeEl   = document.getElementById('finance');
-      const breakdownEl = document.getElementById('breakdown');
-      const dutiesEl    = document.getElementById('duties');
-      const diagEl      = document.getElementById('diagnosis');
+      const todayEl      = document.getElementById('today');
+      const hrEl         = document.getElementById('hr');
       const chapterEnvEl = document.getElementById('chapterEnv');
       const envAnalEl    = document.getElementById('envAnalysis');
-      const litSlideEl    = document.getElementById('litSlide');
+      const litSlideEl   = document.getElementById('litSlide');
       const chapterArchEl = document.getElementById('chapterArch');
       const geoEl         = document.getElementById('geoStructure');
-      const chapterBizEl     = document.getElementById('chapterBiz');
-      const bizOverviewEl    = document.getElementById('bizOverview');
-      const vdrFlowEl        = document.getElementById('vdrFlow');
-      const chapterConclEl   = document.getElementById('chapterConclusion');
-      const solutionSlideEl  = document.getElementById('solutionSlide');
-      const roadmapSlideEl   = document.getElementById('roadmapSlide');
-      const outroSlideEl     = document.getElementById('outroSlide');
+      const chapterBizEl  = document.getElementById('chapterBiz');
+      const bizOverviewEl = document.getElementById('bizOverview');
+      const vdrFlowEl     = document.getElementById('vdrFlow');
+      const globalModelEl = document.getElementById('globalModel');
+      const outroSlideEl  = document.getElementById('outroSlide');
       return {
-        todayTop:     todayEl     ? todayEl.offsetTop     : Infinity,
-        hrTop:        hrEl        ? hrEl.offsetTop        : Infinity,
-        financeTop:   financeEl   ? financeEl.offsetTop   : Infinity,
-        breakdownTop: breakdownEl ? breakdownEl.offsetTop : Infinity,
-        dutiesTop:    dutiesEl    ? dutiesEl.offsetTop    : Infinity,
-        diagTop:      diagEl      ? diagEl.offsetTop      : Infinity,
+        todayTop:      todayEl      ? todayEl.offsetTop      : Infinity,
+        hrTop:         hrEl         ? hrEl.offsetTop         : Infinity,
         chapterEnvTop: chapterEnvEl ? chapterEnvEl.offsetTop : Infinity,
         envAnalTop:    envAnalEl    ? envAnalEl.offsetTop    : Infinity,
-        litSlideTop:    litSlideEl    ? litSlideEl.offsetTop    : Infinity,
+        litSlideTop:   litSlideEl   ? litSlideEl.offsetTop   : Infinity,
         chapterArchTop: chapterArchEl ? chapterArchEl.offsetTop : Infinity,
         geoTop:         geoEl         ? geoEl.offsetTop         : Infinity,
-        chapterBizTop:    chapterBizEl    ? chapterBizEl.offsetTop    : Infinity,
-        bizOverviewTop:   bizOverviewEl   ? bizOverviewEl.offsetTop   : Infinity,
-        vdrFlowTop:       vdrFlowEl       ? vdrFlowEl.offsetTop       : Infinity,
-        chapterConclTop:  chapterConclEl  ? chapterConclEl.offsetTop  : Infinity,
-        solutionSlideTop: solutionSlideEl ? solutionSlideEl.offsetTop : Infinity,
-        roadmapSlideTop:  roadmapSlideEl  ? roadmapSlideEl.offsetTop  : Infinity,
-        outroSlideTop:    outroSlideEl    ? outroSlideEl.offsetTop    : Infinity,
+        chapterBizTop:  chapterBizEl  ? chapterBizEl.offsetTop  : Infinity,
+        bizOverviewTop: bizOverviewEl ? bizOverviewEl.offsetTop : Infinity,
+        vdrFlowTop:     vdrFlowEl     ? vdrFlowEl.offsetTop     : Infinity,
+        globalModelTop: globalModelEl ? globalModelEl.offsetTop : Infinity,
+        outroSlideTop:  outroSlideEl  ? outroSlideEl.offsetTop  : Infinity,
       };
     };
 
     const TITLES = {
-      history:   'تاریخچه تشکیل تالارهای منطقه‌ای',
-      today:     'وضعیت امروز تالارهای منطقه‌ای',
-      hr:        'وضعیت نیروی انسانی',
-      finance:   'عملکرد مالی تالارها',
-      breakdown: 'ساختار درآمدها و هزینه‌ها',
-      duties:    'شرح وظایف تالارهای منطقه‌ای',
-      diagnosis:  'آسیب‌شناسی تالارهای منطقه‌ای',
-      chapterEnv: 'تحلیل محیطی',
-      envAnal:    'شکاف‌های موجود در خدمات مالی کشور',
-      litSlide:    'سواد مالی در جهان و ایران',
+      history:      'تاریخچه تشکیل تالارهای منطقه‌ای',
+      today:        'وضعیت امروز تالارهای منطقه‌ای',
+      hr:           'وضعیت نیروی انسانی',
+      chapterEnv:   'تحلیل محیطی',
+      envAnal:      'شکاف‌های موجود در خدمات مالی کشور',
+      litSlide:     'سواد مالی در جهان و ایران',
       chapterArch:  'معماری پیشنهادی مراکز مالی',
-      geoStructure:    'ساختار جغرافیایی پیشنهادی',
-      vdrFlow:         'اتاق داده مجازی (VDR)',
-      chapterConcl:    'جمع‌بندی و راهکارها',
-      solutionSlide:   'راهکارهای انتقال تالارهای منطقه‌ای',
-      roadmapSlide:    'نقشه راه اجرایی',
+      geoStructure: 'ساختار جغرافیایی پیشنهادی',
+      vdrFlow:      'اتاق داده مجازی (VDR)',
+      globalModel:  'الگوی جهانی',
     };
     let lastTitle = '';
     const headerTitle = document.getElementById('slideHeaderTitle');
@@ -227,10 +209,8 @@
 
       // ---- Authoritative title based on scroll position ----
       const bounds = slideBounds();
-      if (y >= bounds.roadmapSlideTop - H * 0.5) {
-        setTitle(TITLES.roadmapSlide);
-      } else if (y >= bounds.solutionSlideTop - H * 0.5) {
-        setTitle(TITLES.solutionSlide);
+      if (y >= bounds.globalModelTop - H * 0.5) {
+        setTitle(TITLES.globalModel);
       } else if (y >= bounds.vdrFlowTop - H * 0.5) {
         setTitle(TITLES.vdrFlow);
       } else if (y >= bounds.bizOverviewTop - H * 0.5) {
@@ -241,14 +221,6 @@
         setTitle(TITLES.litSlide);
       } else if (y >= bounds.envAnalTop - H * 0.5) {
         setTitle(TITLES.envAnal);
-      } else if (y >= bounds.diagTop - H * 0.5) {
-        setTitle(TITLES.diagnosis);
-      } else if (y >= bounds.dutiesTop - H * 0.5) {
-        setTitle(TITLES.duties);
-      } else if (y >= bounds.breakdownTop - H * 0.5) {
-        setTitle(TITLES.breakdown);
-      } else if (y >= bounds.financeTop - H * 0.5) {
-        setTitle(TITLES.finance);
       } else if (y >= bounds.hrTop - H * 0.5) {
         setTitle(TITLES.hr);
       } else if (y >= bounds.todayTop - H * 0.5) {
@@ -257,35 +229,31 @@
         setTitle(TITLES.history);
       }
 
-      // Gold theme: environmental analysis chapter only (slides 12–14)
-      const onGoldChapter = y >= bounds.chapterEnvTop - H * 0.5
+      // Gold theme: environmental analysis chapter only
+      const onGoldChapter = y >= bounds.chapterEnvTop  - H * 0.5
                          && y <  bounds.chapterArchTop - H * 0.5;
       document.body.classList.toggle('theme-gold', onGoldChapter);
 
-      // White theme: map slides (3–7) OR architecture chapter (slide 15+)
+      // White theme: map slides (today, hr) OR architecture chapter
       const onMapSlides   = y >= bounds.todayTop      - H * 0.5
-                         && y <  bounds.financeTop    - H * 0.5;
+                         && y <  bounds.chapterEnvTop - H * 0.5;
       const onArchChapter = y >= bounds.chapterArchTop - H * 0.5;
-      const onBizChapter   = y >= bounds.chapterBizTop   - H * 0.5;
-      const onConclChapter = y >= bounds.chapterConclTop - H * 0.5;
+      const onBizChapter  = y >= bounds.chapterBizTop  - H * 0.5;
       document.body.classList.toggle('theme-light', onMapSlides || (onArchChapter && !onBizChapter));
-      document.body.classList.toggle('theme-dark',  onConclChapter);
 
-      // Hide slide header on either chapter divider
+      // Hide slide header on chapter dividers
       const onEnvDiv  = y >= bounds.chapterEnvTop  - H * 0.3
-                     && y <  bounds.envAnalTop    - H * 0.3;
-      const onArchDiv = y >= bounds.chapterArchTop - H * 0.3
-                     && y <  bounds.chapterArchTop + H * 0.7;
-      const onBizDiv   = y >= bounds.chapterBizTop   - H * 0.3
-                      && y <  bounds.chapterBizTop   + H * 0.7;
-      const onConclDiv = y >= bounds.chapterConclTop - H * 0.3
-                      && y <  bounds.chapterConclTop + H * 0.7;
-      document.body.classList.toggle('on-chapter-div', onEnvDiv || onArchDiv || onBizDiv || onConclDiv);
+                     && y <  bounds.envAnalTop      - H * 0.3;
+      const onArchDiv = y >= bounds.chapterArchTop  - H * 0.3
+                     && y <  bounds.chapterArchTop  + H * 0.7;
+      const onBizDiv  = y >= bounds.chapterBizTop   - H * 0.3
+                     && y <  bounds.chapterBizTop   + H * 0.7;
+      document.body.classList.toggle('on-chapter-div', onEnvDiv || onArchDiv || onBizDiv);
 
       const onOutro = y >= bounds.outroSlideTop - H * 0.4;
       document.body.classList.toggle('on-outro', onOutro);
 
-      // Black-and-white mono only on history steps (slides 2), never on map or chapter slides
+      // Black-and-white mono only on history steps
       const wantMono = y > histStart() - 0.55 * H
                     && !onMapSlides
                     && !onGoldChapter
@@ -830,140 +798,6 @@
   };
 
   // ============================================
-  //  Slide 5 — Gender breakdown: morph + donut animation
-  // ============================================
-  const initGenderSlide = () => {
-    const section  = document.getElementById('gender');
-    const morph    = document.getElementById('gMorph');
-    const morphRing = morph ? morph.querySelector('.g-morph-ring') : null;
-    const inner    = document.getElementById('genderInner');
-    const maleWrap = document.getElementById('gMale');
-    const femWrap  = document.getElementById('gFemale');
-    const maleArc  = document.getElementById('maleArc');
-    const femArc   = document.getElementById('femArc');
-    const maleTxt  = document.getElementById('malePctText');
-    const femTxt   = document.getElementById('femPctText');
-    if (!section || !morph || !inner) return;
-
-    const CIRC    = 2 * Math.PI * 88;   // ≈ 552.9
-    const MALE_N  = 68, FEM_N = 25, TOTAL = 93;
-    const malePct = Math.round(MALE_N / TOTAL * 100); // 73
-    const femPct  = Math.round(FEM_N  / TOTAL * 100); // 27
-
-    const pFa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
-    const setArc = (el, pct) => {
-      const fill = (pct / 100 * CIRC).toFixed(1);
-      el.setAttribute('stroke-dasharray', `${fill} ${CIRC.toFixed(1)}`);
-    };
-    const countUp = (el, target, dur = 1400) => {
-      const t0 = performance.now();
-      const tick = (now) => {
-        const k = Math.min(1, (now - t0) / dur);
-        const eased = 1 - Math.pow(1 - k, 3);
-        el.textContent = pFa(Math.round(eased * target)) + '٪';
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-
-    let played = false;
-    const play = () => {
-      if (played) return;
-      played = true;
-
-      // Phase 1 — morph circle expands (covers everything)
-      morph.classList.add('phase-expand');
-
-      // Phase 2 — morph shrinks, charts appear (after 700ms expand)
-      setTimeout(() => {
-        morph.classList.remove('phase-expand');
-        morph.classList.add('phase-shrink');
-
-        // Reveal inner content right as morph starts shrinking
-        inner.classList.add('visible');
-
-        setTimeout(() => { maleWrap.classList.add('pop'); }, 40);
-        setTimeout(() => { femWrap.classList.add('pop');  }, 180);
-
-        setTimeout(() => {
-          setArc(maleArc, malePct);
-          setArc(femArc,  femPct);
-        }, 180);
-
-        setTimeout(() => { countUp(maleTxt, malePct); }, 360);
-        setTimeout(() => { countUp(femTxt,  femPct);  }, 520);
-
-      }, 700);
-    };
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting && e.intersectionRatio >= 0.45) {
-          section.classList.add('in-view');
-          play();
-        }
-      });
-    }, { threshold: [0, 0.45] });
-    io.observe(section);
-  };
-
-  // ============================================
-  //  Slide 6 — Role breakdown: orbs merge → disperse → bars grow → note
-  // ============================================
-  const initRoleSlide = () => {
-    const section = document.getElementById('roles');
-    const blend   = document.getElementById('roleBlend');
-    const inner   = document.getElementById('roleInner');
-    const note    = document.getElementById('roleNote');
-    if (!section || !blend || !inner) return;
-
-    const rows = Array.from(section.querySelectorAll('.role-row'));
-    if (!rows.length) return;
-
-    // Normalize bar widths against the max row total (max = 32 for کارشناس)
-    const max = Math.max(...rows.map((r) =>
-      Number(r.dataset.female || 0) + Number(r.dataset.male || 0)));
-    rows.forEach((row) => {
-      const f = Number(row.dataset.female || 0);
-      const m = Number(row.dataset.male   || 0);
-      row.style.setProperty('--fw', (f / max * 100).toFixed(1) + '%');
-      row.style.setProperty('--mw', (m / max * 100).toFixed(1) + '%');
-    });
-
-    let played = false;
-    const play = () => {
-      if (played) return;
-      played = true;
-
-      // Phase 1 — two orbs slide in and merge at center (1000 ms)
-      blend.classList.add('phase-merge');
-
-      // Phase 2 — orbs disperse outward while the chart appears
-      setTimeout(() => {
-        blend.classList.remove('phase-merge');
-        blend.classList.add('phase-disperse');
-        inner.classList.add('visible');
-
-        // Bars grow row-by-row with stagger
-        rows.forEach((row, i) => {
-          setTimeout(() => row.classList.add('show'), 120 + i * 180);
-        });
-
-        // Note slides up after the last bar finishes
-        const noteDelay = 120 + rows.length * 180 + 1100;
-        setTimeout(() => note.classList.add('show'), noteDelay);
-      }, 1000);
-    };
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting && e.intersectionRatio >= 0.4) play();
-      });
-    }, { threshold: [0, 0.4] });
-    io.observe(section);
-  };
-
-  // ============================================
   //  Slide 14 — Financial Literacy
   // ============================================
   const initLitSlide = () => {
@@ -1261,380 +1095,6 @@
   };
 
   // ============================================
-  //  Slide 11 — Diagnosis
-  // ============================================
-  const initDiagSlide = () => {
-    const section = document.getElementById('diagnosis');
-    const header  = document.getElementById('diagHeader');
-    if (!section) return;
-
-    const cards = Array.from(section.querySelectorAll('.diag-card'));
-
-    let played = false;
-    const play = () => {
-      if (played) return;
-      played = true;
-
-      // Header drops in
-      setTimeout(() => header?.classList.add('show'), 80);
-
-      // Cards pop in sequentially — 260ms apart
-      cards.forEach((card, i) => {
-        const t = 300 + i * 260;
-        setTimeout(() => card.classList.add('show'), t);
-
-        // Bullets cascade inside each card after it appears
-        Array.from(card.querySelectorAll('.diag-item')).forEach((item, j) => {
-          setTimeout(() => item.classList.add('show'), t + 280 + j * 90);
-        });
-      });
-    };
-
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting && e.intersectionRatio >= 0.3) play();
-      });
-    }, { threshold: [0, 0.3] });
-    io.observe(section);
-  };
-
-  // ============================================
-  //  Slide 10 — Duties
-  // ============================================
-  const initDutiesSlide = () => {
-    const section  = document.getElementById('duties');
-    const inner    = document.getElementById('dutiesInner');
-    const cardInfo = document.getElementById('dutyCardInfo');
-    const cardSup  = document.getElementById('dutyCardSupport');
-    const note     = document.getElementById('dutiesNote');
-    if (!section || !inner) return;
-
-    const infoItems = Array.from(cardInfo?.querySelectorAll('.duty-item') || []);
-    const supItems  = Array.from(cardSup?.querySelectorAll('.duty-item')  || []);
-
-    let played = false;
-    const play = () => {
-      if (played) return;
-      played = true;
-
-      inner.classList.add('visible');
-
-      // Cards slide in — info first, support 200 ms later
-      setTimeout(() => cardInfo?.classList.add('show'),  120);
-      setTimeout(() => cardSup?.classList.add('show'),   320);
-
-      // Info items stagger after card appears
-      infoItems.forEach((item, i) =>
-        setTimeout(() => item.classList.add('show'), 600 + i * 130));
-
-      // Support items — 100 ms offset from info
-      supItems.forEach((item, i) =>
-        setTimeout(() => item.classList.add('show'), 700 + i * 130));
-
-      // Note after all items
-      const done = 700 + Math.max(infoItems.length, supItems.length) * 130 + 350;
-      setTimeout(() => note?.classList.add('show'), done);
-    };
-
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting && e.intersectionRatio >= 0.35) play();
-      });
-    }, { threshold: [0, 0.35] });
-    io.observe(section);
-  };
-
-  // ============================================
-  //  Slide 9 — Revenue & Cost Breakdown
-  // ============================================
-  const initBreakdownSlide = () => {
-    const section = document.getElementById('breakdown');
-    const blend   = document.getElementById('bdBlend');
-    const inner   = document.getElementById('bdInner');
-    const ratio   = document.getElementById('bdRatio');
-    const incLeg  = document.getElementById('bdIncLeg');
-    const expLeg  = document.getElementById('bdExpLeg');
-    const note    = document.getElementById('bdNote');
-    if (!section || !inner) return;
-
-    const incSegs = Array.from(document.querySelectorAll('#bdIncTrack .bd-seg'));
-    const expSegs = Array.from(document.querySelectorAll('#bdExpTrack .bd-seg'));
-
-    let played = false;
-    const play = () => {
-      if (played) return;
-      played = true;
-
-      blend && blend.classList.add('phase-merge');
-
-      setTimeout(() => {
-        blend && blend.classList.remove('phase-merge');
-        blend && blend.classList.add('phase-disperse');
-        inner.classList.add('visible');
-
-        // Revenue bars — stagger left to right
-        incSegs.forEach((s, i) =>
-          setTimeout(() => s.classList.add('show'), 120 + i * 240));
-
-        // Revenue legend + ratio after last revenue bar
-        const incDone = 120 + incSegs.length * 240 + 420;
-        setTimeout(() => incLeg  && incLeg.classList.add('show'),  incDone);
-        setTimeout(() => ratio   && ratio.classList.add('show'),   incDone + 180);
-
-        // Cost bars
-        const expStart = incDone + 500;
-        expSegs.forEach((s, i) =>
-          setTimeout(() => s.classList.add('show'), expStart + i * 200));
-
-        // Cost legend
-        const expDone = expStart + expSegs.length * 200 + 300;
-        setTimeout(() => expLeg && expLeg.classList.add('show'), expDone);
-
-        // Note
-        setTimeout(() => note && note.classList.add('show'), expDone + 500);
-
-      }, 1000);
-    };
-
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting && e.intersectionRatio >= 0.35) play();
-      });
-    }, { threshold: [0, 0.35] });
-    io.observe(section);
-  };
-
-  // ============================================
-  //  Slide 8 — Finance chart (dark theme)
-  // ============================================
-  const initFinanceSlide = () => {
-    const section   = document.getElementById('finance');
-    const inner     = document.getElementById('finInner');
-    const chartWrap = document.getElementById('finChartWrap');
-    const svg       = document.getElementById('finChartSvg');
-    const legend    = document.getElementById('finLegend');
-    const note      = document.getElementById('finNote');
-    if (!section || !svg) return;
-
-    // Persian numeral helper
-    const fa  = (n) => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-    const fmt = (n) => fa(n % 1 === 0 ? n : n.toFixed(1));
-
-    const NS = 'http://www.w3.org/2000/svg';
-    const mk = (tag, attrs) => {
-      const e = document.createElementNS(NS, tag);
-      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-      return e;
-    };
-
-    // Data (billion Rials ÷ 10 = billion Tomans)
-    const data = [
-      { y: '۱۳۹۸', inc:  4.5, exp:  12.6, pnl:  -8.1 },
-      { y: '۱۳۹۹', inc:  7.4, exp:  27.2, pnl: -19.8 },
-      { y: '۱۴۰۰', inc: 10.5, exp:  46.7, pnl: -36.2 },
-      { y: '۱۴۰۱', inc: 14.4, exp:  72.2, pnl: -57.8 },
-      { y: '۱۴۰۲', inc: 19.2, exp:  88.2, pnl: -69.0 },
-      { y: '۱۴۰۳', inc: 39.9, exp: 118.8, pnl: -78.9 },
-    ];
-
-    // Layout constants (SVG viewBox 0 0 780 310)
-    const VW = 780, N = data.length, colW = VW / N; // colW = 130
-    const BT = 32, BASE = 200;                        // bar top, x-axis
-    const maxExp = 118.8, bs = (BASE - BT) / maxExp; // bar scale
-    const maxPnl = 78.9,  ls = 80 / maxPnl;          // loss scale
-    const bw = 28, bg = 5;                            // bar width, gap
-
-    // ---- Grid lines ----
-    [30, 60, 90].forEach(v => {
-      const gy = BASE - v * bs;
-      svg.appendChild(mk('line', { x1: 0, y1: gy.toFixed(1), x2: VW, y2: gy.toFixed(1), class: 'fin-grid' }));
-      const gl = mk('text', { x: 4, y: (gy - 3).toFixed(1), class: 'fin-grid-lbl' });
-      gl.textContent = fa(v);
-      svg.appendChild(gl);
-    });
-
-    // ---- Baseline ----
-    svg.appendChild(mk('line', { x1: 0, y1: BASE, x2: VW, y2: BASE, class: 'fin-axis' }));
-
-    const barEls    = [];   // { el, targetH }
-    const lblEls    = [];   // value label SVG text elements
-    const lossXY    = [];   // loss polyline points
-    const pnlLblEls = [];   // loss value labels
-
-    data.forEach((d, i) => {
-      const cx   = (i + 0.5) * colW;
-      const incX = cx - bw - bg / 2;
-      const expX = cx + bg / 2;
-      const incH = d.inc * bs;
-      const expH = d.exp * bs;
-      const ly   = BASE + Math.abs(d.pnl) * ls;
-
-      // Income bar (starts at h=0)
-      const incBar = mk('rect', { x: incX.toFixed(1), y: BASE, width: bw, height: 0, rx: 2, class: 'fin-bar-inc' });
-      svg.appendChild(incBar);
-      barEls.push({ el: incBar, h: incH });
-
-      // Expense bar
-      const expBar = mk('rect', { x: expX.toFixed(1), y: BASE, width: bw, height: 0, rx: 2, class: 'fin-bar-exp' });
-      svg.appendChild(expBar);
-      barEls.push({ el: expBar, h: expH });
-
-      // Value labels
-      const il = mk('text', { x: (incX + bw / 2).toFixed(1), y: (BASE - incH - 5).toFixed(1), class: 'fin-lbl fin-lbl-inc' });
-      il.textContent = fmt(d.inc);
-      svg.appendChild(il);
-      lblEls.push({ el: il, col: i });
-
-      const el2 = mk('text', { x: (expX + bw / 2).toFixed(1), y: (BASE - expH - 5).toFixed(1), class: 'fin-lbl fin-lbl-exp' });
-      el2.textContent = fmt(d.exp);
-      svg.appendChild(el2);
-      lblEls.push({ el: el2, col: i });
-
-      // Year label
-      const yl = mk('text', { x: cx.toFixed(1), y: (BASE + 15).toFixed(1), class: 'fin-year-lbl' });
-      yl.textContent = d.y;
-      svg.appendChild(yl);
-
-      // Loss polyline point
-      lossXY.push([cx, ly]);
-
-      // Loss dot
-      const dot = mk('circle', { cx: cx.toFixed(1), cy: ly.toFixed(1), r: 3, class: 'fin-loss-dot' });
-      svg.appendChild(dot);
-
-      // Loss value label
-      const pl = mk('text', { x: cx.toFixed(1), y: (ly + 13).toFixed(1), class: 'fin-pnl-lbl' });
-      pl.textContent = '−' + fmt(Math.abs(d.pnl));
-      svg.appendChild(pl);
-      pnlLblEls.push(pl);
-    });
-
-    // ---- Loss polyline ----
-    const lossPoly = mk('polyline', {
-      points: lossXY.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '),
-      class: 'fin-loss-poly',
-      'stroke-dasharray': 1200,
-      'stroke-dashoffset': 1200,
-    });
-    svg.appendChild(lossPoly);
-
-    // ---- Animate bar via rAF ----
-    const animBar = (rect, targetH, delay) => {
-      setTimeout(() => {
-        let t0 = null;
-        const dur = 580;
-        const run = (ts) => {
-          if (!t0) t0 = ts;
-          const p = Math.min((ts - t0) / dur, 1);
-          const e = 1 - Math.pow(1 - p, 3); // easeOutCubic
-          const h = (targetH * e).toFixed(1);
-          rect.setAttribute('height', h);
-          rect.setAttribute('y', (BASE - targetH * e).toFixed(1));
-          if (p < 1) requestAnimationFrame(run);
-        };
-        requestAnimationFrame(run);
-      }, delay);
-    };
-
-    let played = false;
-    const play = () => {
-      if (played) return;
-      played = true;
-
-      inner && inner.classList.add('visible');
-
-      // Kick off scan line
-      const scanDur = 1400;
-      if (chartWrap) {
-        chartWrap.style.setProperty('--scan-travel', chartWrap.clientWidth + 'px');
-        chartWrap.classList.add('scanning');
-        setTimeout(() => chartWrap.classList.remove('scanning'), scanDur + 120);
-      }
-
-      // Bars grow as scan line passes each column
-      data.forEach((_, i) => {
-        const cx    = (i + 0.5) * colW;
-        const delay = Math.round((cx / VW) * scanDur);
-        animBar(barEls[i * 2].el,     barEls[i * 2].h,     delay);
-        animBar(barEls[i * 2 + 1].el, barEls[i * 2 + 1].h, delay + 55);
-      });
-
-      // Value labels appear after their bar finishes
-      lblEls.forEach(({ el, col }) => {
-        const cx    = (col + 0.5) * colW;
-        const delay = Math.round((cx / VW) * scanDur) + 620;
-        setTimeout(() => el.classList.add('show'), delay);
-      });
-
-      // Loss line draws after scan finishes
-      const lineStart = scanDur + 280;
-      setTimeout(() => {
-        lossPoly.style.transition = 'stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1)';
-        lossPoly.style.strokeDashoffset = '0';
-        lossXY.forEach((_, i) => {
-          const delay2 = Math.round((i / (N - 1)) * 1200);
-          setTimeout(() => {
-            svg.querySelectorAll('.fin-loss-dot')[i]?.classList.add('show');
-            pnlLblEls[i]?.classList.add('show');
-          }, delay2);
-        });
-      }, lineStart);
-
-      // Legend + note
-      setTimeout(() => legend && legend.classList.add('show'), lineStart + 1450);
-      setTimeout(() => note   && note.classList.add('show'),   lineStart + 1850);
-    };
-
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting && e.intersectionRatio >= 0.35) play();
-      });
-    }, { threshold: [0, 0.35] });
-    io.observe(section);
-  };
-
-  // ============================================
-  //  Slide 7 — Age & Seniority table
-  // ============================================
-  const initAgeSlide = () => {
-    const section = document.getElementById('age');
-    const blend   = document.getElementById('ageBlend');
-    const inner   = document.getElementById('ageInner');
-    const notes   = document.getElementById('ageNotes');
-    if (!section || !blend || !inner) return;
-
-    const rows = Array.from(section.querySelectorAll('.age-row'));
-
-    let played = false;
-    const play = () => {
-      if (played) return;
-      played = true;
-
-      blend.classList.add('phase-merge');
-
-      setTimeout(() => {
-        blend.classList.remove('phase-merge');
-        blend.classList.add('phase-disperse');
-        inner.classList.add('visible');
-
-        rows.forEach((row, i) => {
-          setTimeout(() => row.classList.add('show'), 150 + i * 160);
-        });
-
-        const noteDelay = 150 + rows.length * 160 + 900;
-        setTimeout(() => notes && notes.classList.add('show'), noteDelay);
-      }, 1000);
-    };
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting && e.intersectionRatio >= 0.4) play();
-      });
-    }, { threshold: [0, 0.4] });
-    io.observe(section);
-  };
-
-  // ============================================
   //  Business-lines — navy interactive slide
   // ============================================
   const initBizLines = () => {
@@ -1694,13 +1154,6 @@
         slides: [
           { name: 'وضعیت امروز', id: 'today' },
           { name: 'نیروی انسانی', id: 'hr' },
-          { name: 'جنسیت', id: 'gender' },
-          { name: 'ترکیب سنی', id: 'age' },
-          { name: 'نقش‌ها', id: 'roles' },
-          { name: 'عملکرد مالی', id: 'finance' },
-          { name: 'ساختار درآمدها', id: 'breakdown' },
-          { name: 'شرح وظایف', id: 'duties' },
-          { name: 'آسیب‌شناسی', id: 'diagnosis' },
         ]
       },
       {
@@ -1727,15 +1180,7 @@
         slides: [
           { name: 'خطوط کسب‌وکار', id: 'bizOverview' },
           { name: 'اتاق داده مجازی · VDR', id: 'vdrFlow' },
-        ]
-      },
-      {
-        name: 'جمع‌بندی',
-        icon: mkSvg('<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>'),
-        targetId: 'chapterConclusion',
-        slides: [
-          { name: 'راهکارها', id: 'solutionSlide' },
-          { name: 'نقشه راه اجرایی', id: 'roadmapSlide' },
+          { name: 'الگوی جهانی', id: 'globalModel' },
         ]
       },
       {
@@ -1852,30 +1297,28 @@
   };
 
   // ============================================
-  //  Conclusion chapter + solution + roadmap slides
-  // ============================================
-  const initConclSlides = () => {
-    ['chapterConclusion', 'solutionSlide', 'roadmapSlide'].forEach((id) => {
-      const section = document.getElementById(id);
-      if (!section) return;
-      let played = false;
-      const play = () => {
-        if (played) return;
-        played = true;
-        section.classList.add('play');
-      };
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting && e.intersectionRatio >= 0.3) play(); });
-      }, { threshold: [0, 0.3] });
-      io.observe(section);
-    });
-  };
-
-  // ============================================
   //  VDR flow diagram — single play() trigger; CSS handles the staging
   // ============================================
   const initVdrFlow = () => {
     const section = document.getElementById('vdrFlow');
+    if (!section) return;
+    let played = false;
+    const play = () => {
+      if (played) return;
+      played = true;
+      section.classList.add('play');
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting && e.intersectionRatio >= 0.3) play(); });
+    }, { threshold: [0, 0.3] });
+    io.observe(section);
+  };
+
+  // ============================================
+  //  Global Model slide — CSS handles reveal via .play
+  // ============================================
+  const initGlobalModel = () => {
+    const section = document.getElementById('globalModel');
     if (!section) return;
     let played = false;
     const play = () => {
@@ -1894,20 +1337,13 @@
     initScroll();
     initMap();
     initHrMap();
-    initGenderSlide();
-    initRoleSlide();
-    initAgeSlide();
-    initFinanceSlide();
-    initBreakdownSlide();
-    initDutiesSlide();
-    initDiagSlide();
     initChapterEnv();
     initEnvSlide();
     initLitSlide();
     initGeoSlide();
     initBizLines();
     initVdrFlow();
-    initConclSlides();
+    initGlobalModel();
     initOutroSlide();
     initFluidNav();
     initPointerFx();

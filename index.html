@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Animated background layers (recoloured per theme) -->
@@ -31,7 +31,7 @@
   <!-- Persistent slide header title (fades in on slide 2+) -->
   <div id="slideHeader" class="slide-header" aria-hidden="true">
     <span class="slide-header-kicker"></span>
-    <h2 class="slide-header-title" id="slideHeaderTitle">تاریخچه تشکیل تالارهای منطقه‌ای</h2>
+    <h2 class="slide-header-title" id="slideHeaderTitle">وضعیت امروز تالارهای منطقه‌ای</h2>
   </div>
 
   <div class="scroll-root">
@@ -60,7 +60,7 @@
           </div>
 
           <p class="subtitle reveal" data-delay="1050">
-            از پراکندگی هزینه‌زا تا شبکه پایدار ارزش‌آفرین
+            ایجاد شبکه پایدار ارزش‌آفرین
           </p>
 
           <footer class="meta">
@@ -187,473 +187,6 @@
           <span class="hr-legend-label">کم‌تر</span>
         </div>
         <!-- legend: right = less (green), left = more (red) — RTL direction -->
-      </div>
-    </section>
-
-    <!-- ============ SLIDE 5 — GENDER BREAKDOWN ============ -->
-    <section class="gender-slide" id="gender">
-      <!-- Morph circle overlay (collapses the map → reveals charts) -->
-      <div class="g-morph" id="gMorph" aria-hidden="true">
-        <div class="g-morph-ring"></div>
-      </div>
-
-      <div class="gender-inner" id="genderInner">
-        <h2 class="gender-title">پرسنل تالارها به تفکیک جنسیت</h2>
-        <div class="gender-charts">
-
-          <!-- Male -->
-          <div class="gender-chart-wrap" id="gMale">
-            <svg class="gender-donut" viewBox="0 0 220 220" aria-label="۷۳٪ مرد">
-              <defs>
-                <linearGradient id="gMaleGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#1f3a73"/>
-                  <stop offset="100%" stop-color="#060e22"/>
-                </linearGradient>
-              </defs>
-              <circle class="donut-bg"  cx="110" cy="110" r="88"/>
-              <circle class="donut-arc" cx="110" cy="110" r="88" id="maleArc"
-                      stroke="url(#gMaleGrad)" stroke-dasharray="0 553"/>
-              <!-- male icon — head + torso + legs, all relative to center (0,0) -->
-              <g class="donut-icon" transform="translate(110,104)">
-                <!-- head -->
-                <circle cx="0" cy="-38" r="13" fill="#0a1733"/>
-                <!-- torso / shoulders -->
-                <path d="M-14,-22 Q-14,-28 0,-28 Q14,-28 14,-22 L13,4 L-13,4 Z" fill="#0a1733"/>
-                <!-- left leg -->
-                <rect x="-13" y="4" width="11" height="22" rx="5" fill="#0a1733"/>
-                <!-- right leg -->
-                <rect x="2"   y="4" width="11" height="22" rx="5" fill="#0a1733"/>
-              </g>
-              <text class="donut-pct" x="110" y="170" id="malePctText">۰٪</text>
-            </svg>
-            <p class="gender-lbl g-male-lbl">مرد</p>
-          </div>
-
-          <!-- Female -->
-          <div class="gender-chart-wrap" id="gFemale">
-            <svg class="gender-donut" viewBox="0 0 220 220" aria-label="۲۷٪ زن">
-              <defs>
-                <linearGradient id="gFemGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f6e6b3"/>
-                  <stop offset="100%" stop-color="#b8923a"/>
-                </linearGradient>
-              </defs>
-              <circle class="donut-bg"  cx="110" cy="110" r="88"/>
-              <circle class="donut-arc" cx="110" cy="110" r="88" id="femArc"
-                      stroke="url(#gFemGrad)" stroke-dasharray="0 553"/>
-              <!-- female icon — head + dress, relative to center (0,0) -->
-              <g class="donut-icon" transform="translate(110,104)">
-                <!-- head -->
-                <circle cx="0" cy="-38" r="13" fill="#b8923a"/>
-                <!-- dress body — trapezoid wider at bottom -->
-                <path d="M-13,-22 Q-13,-28 0,-28 Q13,-28 13,-22 L24,12 L-24,12 Z" fill="#b8923a"/>
-                <!-- left leg -->
-                <rect x="-12" y="12" width="10" height="18" rx="5" fill="#b8923a"/>
-                <!-- right leg -->
-                <rect x="2"   y="12" width="10" height="18" rx="5" fill="#b8923a"/>
-              </g>
-              <text class="donut-pct g-fem-pct" x="110" y="170" id="femPctText">۰٪</text>
-            </svg>
-            <p class="gender-lbl g-fem-lbl">زن</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SLIDE 6 — ROLE BREAKDOWN (stacked bars) ============ -->
-    <section class="role-slide" id="roles">
-      <!-- Blend overlay (two orbs merge then disperse into bars) -->
-      <div class="role-blend" id="roleBlend" aria-hidden="true">
-        <div class="blend-orb blend-orb-male"></div>
-        <div class="blend-orb blend-orb-female"></div>
-      </div>
-
-      <div class="role-inner" id="roleInner">
-        <h2 class="role-title">تعداد پرسنل در هر موقعیت شغلی به تفکیک جنسیت</h2>
-
-        <div class="role-chart">
-          <div class="role-row" data-female="2"  data-male="10">
-            <div class="role-label">مسئول تالار</div>
-            <div class="role-bar">
-              <span class="bar-seg bar-female"><b>۲</b></span>
-              <span class="bar-seg bar-male"><b>۱۰</b></span>
-            </div>
-            <div class="role-total">۱۲</div>
-          </div>
-          <div class="role-row" data-female="18" data-male="14">
-            <div class="role-label">کارشناس</div>
-            <div class="role-bar">
-              <span class="bar-seg bar-female"><b>۱۸</b></span>
-              <span class="bar-seg bar-male"><b>۱۴</b></span>
-            </div>
-            <div class="role-total">۳۲</div>
-          </div>
-          <div class="role-row" data-female="4"  data-male="6">
-            <div class="role-label">کارمند</div>
-            <div class="role-bar">
-              <span class="bar-seg bar-female"><b>۴</b></span>
-              <span class="bar-seg bar-male"><b>۶</b></span>
-            </div>
-            <div class="role-total">۱۰</div>
-          </div>
-          <div class="role-row" data-female="0"  data-male="17">
-            <div class="role-label">کارمند انتظامات</div>
-            <div class="role-bar">
-              <span class="bar-seg bar-female"></span>
-              <span class="bar-seg bar-male"><b>۱۷</b></span>
-            </div>
-            <div class="role-total">۱۷</div>
-          </div>
-          <div class="role-row" data-female="1"  data-male="21">
-            <div class="role-label">کارگر خدمات</div>
-            <div class="role-bar">
-              <span class="bar-seg bar-female"><b>۱</b></span>
-              <span class="bar-seg bar-male"><b>۲۱</b></span>
-            </div>
-            <div class="role-total">۲۲</div>
-          </div>
-        </div>
-
-        <div class="role-note-outer" id="roleNote">
-          <div class="role-note">
-            <span class="role-note-mark" aria-hidden="true">!</span>
-            <p>
-              نکته قابل توجه در این جدول، نسبت بالای
-              <em>کارکنان غیرتخصصی</em>
-              (کارمند انتظامات و کارگر خدمات با مجموع
-              <em>۳۹ نفر، معادل حدود ۴۲٪ کل پرسنل</em>)
-              و نسبت پایین کارشناسان متخصص به کل پرسنل است.
-            </p>
-          </div>
-          <div class="role-note-stat">
-            <span>۴۲٪</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SLIDE 7 — AGE & SENIORITY TABLE ============ -->
-    <section class="age-slide" id="age">
-      <div class="role-blend" id="ageBlend" aria-hidden="true">
-        <div class="blend-orb blend-orb-male"></div>
-        <div class="blend-orb blend-orb-female"></div>
-      </div>
-
-      <div class="age-inner" id="ageInner">
-        <h2 class="age-title">میانگین سن و سابقه کاری پرسنل به تفکیک موقعیت شغلی</h2>
-
-        <div class="age-table-wrap">
-          <table class="age-table">
-            <thead>
-              <tr>
-                <th class="age-th age-th-role">موقعیت شغلی</th>
-                <th class="age-th age-th-avg">میانگین سن</th>
-                <th class="age-th age-th-bourse">میانگین سابقه<br>در بورس تهران</th>
-                <th class="age-th age-th-total">میانگین مجموع<br>سوابق</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="age-row">
-                <td class="age-td age-td-role">مسئول تالار</td>
-                <td class="age-td age-td-avg">۴۵</td>
-                <td class="age-td age-td-bourse">۱۱</td>
-                <td class="age-td age-td-total">۱۸</td>
-              </tr>
-              <tr class="age-row">
-                <td class="age-td age-td-role">کارشناس</td>
-                <td class="age-td age-td-avg">۴۳</td>
-                <td class="age-td age-td-bourse">۱۶</td>
-                <td class="age-td age-td-total">۱۹</td>
-              </tr>
-              <tr class="age-row">
-                <td class="age-td age-td-role">کارمند</td>
-                <td class="age-td age-td-avg">۴۳</td>
-                <td class="age-td age-td-bourse">۱۴</td>
-                <td class="age-td age-td-total">۱۷</td>
-              </tr>
-              <tr class="age-row">
-                <td class="age-td age-td-role">کارمند انتظامات</td>
-                <td class="age-td age-td-avg">۴۳</td>
-                <td class="age-td age-td-bourse">۸</td>
-                <td class="age-td age-td-total">۱۷</td>
-              </tr>
-              <tr class="age-row">
-                <td class="age-td age-td-role">کارگر خدمات</td>
-                <td class="age-td age-td-avg">۴۴</td>
-                <td class="age-td age-td-bourse">۱۳</td>
-                <td class="age-td age-td-total">۱۹</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="age-notes" id="ageNotes">
-          <p class="age-notes-intro">این داده‌ها چند نکته راهبردی را آشکار می‌کند.</p>
-          <div class="age-note-list">
-            <div class="age-note-row">
-              <div class="age-note-stat age-note-stat-gold">
-                <span>+۴۰</span>
-                <small>سال</small>
-              </div>
-              <p class="age-note-text">
-                میانگین سنی پرسنل در همه موقعیت‌ها بالای ۴۰ سال است که نشان از نیروی انسانی نسبتا مسن دارد.
-              </p>
-            </div>
-            <div class="age-note-row">
-              <div class="age-note-stat age-note-stat-navy">
-                <span>+۱۰</span>
-                <small>سال</small>
-              </div>
-              <p class="age-note-text">
-                با درنظر گرفتن سن بازنشستگی، مدت زمان باقیمانده تا بازنشستگی این پرسنل به‌طور میانگین بیش از یک دهه است. در نتیجه، بار هزینه‌ای پرسنلی برای مدت طولانی بر دوش بورس تهران باقی خواهد ماند و چشم‌انداز تورمی این بار را سنگین‌تر خواهد کرد.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SLIDE 8 — FINANCE (dark theme) ============ -->
-    <section class="fin-slide" id="finance">
-      <div class="fin-inner" id="finInner">
-
-        <div class="fin-header">
-          <span class="fin-kicker">هزینه‌ها و درآمدهای تالارها</span>
-          <h2 class="fin-title">مجموع درآمدها و هزینه‌های تالارها در سال‌های ۱۳۹۸ تا ۱۴۰۳ – مبالغ بر حسب میلیارد تومان</h2>
-        </div>
-
-        <div class="fin-chart-wrap" id="finChartWrap">
-          <div class="fin-scanline" id="finScanline" aria-hidden="true"></div>
-          <svg id="finChartSvg" class="fin-chart-svg" viewBox="0 0 780 310"
-               preserveAspectRatio="xMidYMid meet"
-               aria-label="نمودار درآمد و هزینه تالارها"></svg>
-        </div>
-
-        <div class="fin-legend" id="finLegend">
-          <span class="fin-leg-item">
-            <span class="fin-leg-swatch fin-swatch-inc"></span>درآمد
-          </span>
-          <span class="fin-leg-item">
-            <span class="fin-leg-swatch fin-swatch-exp"></span>هزینه
-          </span>
-          <span class="fin-leg-item">
-            <span class="fin-leg-line-swatch"></span>سود/زیان
-          </span>
-        </div>
-
-        <div class="fin-note" id="finNote">
-          درآمدهای تالارهای منطقه‌ای به شدت وابسته به فعالیت‌های بورس تهران است، به‌گونه‌ای که این مراکز عملا بدون وجود بورس فاقد منابع درآمدی مستقل خواهند بود.
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ SLIDE 9 — REVENUE & COST BREAKDOWN ============ -->
-
-    <section class="bd-slide" id="breakdown">
-      <div class="bd-blend" id="bdBlend" aria-hidden="true">
-        <div class="bd-orb bd-orb-inc"></div>
-        <div class="bd-orb bd-orb-exp"></div>
-      </div>
-
-      <div class="bd-inner" id="bdInner">
-
-        <div class="bd-header">
-          <h2 class="bd-title">ساختار درآمدها و هزینه‌ها — مجموع دوره ۱۳۸۹ تا ۱۴۰۳</h2>
-          <p class="bd-subtitle">هر دو نمودار با مقیاس یکسان رسم شده‌اند — مبالغ به میلیارد تومان</p>
-        </div>
-
-        <!-- Revenue bar -->
-        <div class="bd-section">
-          <div class="bd-section-head">
-            <span class="bd-section-name bd-name-inc">درآمدها</span>
-            <span class="bd-section-total">مجموع ۹۵.۹ میلیارد تومان</span>
-          </div>
-          <div class="bd-bar-track" id="bdIncTrack">
-            <div class="bd-seg" style="--w:19.93%;--c:#5abf8d"><span>۷۶٪</span></div>
-            <div class="bd-seg" style="--w:4.46%; --c:#3da077"></div>
-            <div class="bd-seg" style="--w:1.84%; --c:#2a8060"></div>
-          </div>
-          <div class="bd-legend" id="bdIncLeg">
-            <div class="bd-leg-row"><span class="bd-dot" style="background:#5abf8d"></span><span class="bd-leg-label">اجاره دفاتر</span><span class="bd-leg-pct">۷۶٪</span><span class="bd-leg-amt">۷۲.۹ میلیارد تومان</span></div>
-            <div class="bd-leg-row"><span class="bd-dot" style="background:#3da077"></span><span class="bd-leg-label">اجاره ایستگاه معاملاتی کارگزاران</span><span class="bd-leg-pct">۱۷٪</span><span class="bd-leg-amt">۱۶.۳ میلیارد تومان</span></div>
-            <div class="bd-leg-row"><span class="bd-dot" style="background:#2a8060"></span><span class="bd-leg-label">اجاره ساختمان</span><span class="bd-leg-pct">۷٪</span><span class="bd-leg-amt">۶.۷ میلیارد تومان</span></div>
-          </div>
-        </div>
-
-        <!-- Ratio callout -->
-        <div class="bd-ratio" id="bdRatio">
-          <div class="bd-ratio-line"></div>
-          <div class="bd-ratio-badge">
-            <span class="bd-ratio-num">×۳.۸۱</span>
-            <span class="bd-ratio-desc">نسبت هزینه به درآمد</span>
-          </div>
-          <div class="bd-ratio-line"></div>
-        </div>
-
-        <!-- Cost bar -->
-        <div class="bd-section">
-          <div class="bd-section-head">
-            <span class="bd-section-name bd-name-exp">هزینه‌ها</span>
-            <span class="bd-section-total">مجموع ۳۶۵.۷ میلیارد تومان</span>
-          </div>
-          <div class="bd-bar-track" id="bdExpTrack">
-            <div class="bd-seg" style="--w:80%; --c:#e05252"><span>۸۰٪</span></div>
-            <div class="bd-seg" style="--w:13%; --c:#c4703a"><span>۱۳٪</span></div>
-            <div class="bd-seg" style="--w:6%;  --c:#d4a040"><span>۶٪</span></div>
-            <div class="bd-seg" style="--w:1%;  --c:#607090"></div>
-          </div>
-          <div class="bd-legend" id="bdExpLeg">
-            <div class="bd-leg-row"><span class="bd-dot" style="background:#e05252"></span><span class="bd-leg-label">حقوق و مزایای کارکنان</span><span class="bd-leg-pct">۸۰٪</span><span class="bd-leg-amt">۲۹۲.۶ میلیارد تومان</span></div>
-            <div class="bd-leg-row"><span class="bd-dot" style="background:#c4703a"></span><span class="bd-leg-label">اجاره ساختمان</span><span class="bd-leg-pct">۱۳٪</span><span class="bd-leg-amt">۴۷.۵ میلیارد تومان</span></div>
-            <div class="bd-leg-row"><span class="bd-dot" style="background:#d4a040"></span><span class="bd-leg-label">هزینه‌های عملیاتی و اداری</span><span class="bd-leg-pct">۶٪</span><span class="bd-leg-amt">۲۱.۹ میلیارد تومان</span></div>
-            <div class="bd-leg-row"><span class="bd-dot" style="background:#607090"></span><span class="bd-leg-label">استهلاک</span><span class="bd-leg-pct">۱٪</span><span class="bd-leg-amt">۳.۷ میلیارد تومان</span></div>
-          </div>
-        </div>
-
-        <div class="bd-note" id="bdNote">
-          تقریبا چهار پنجم تمام هزینه‌ها مربوط به حقوق و مزایای کارکنان است. این بدان معناست که هرگونه برنامه برای کاهش هزینه‌ها، ناگزیر باید به ساختار نیروی انسانی توجه داشته باشد.
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ SLIDE 10 — DUTIES ============ -->
-    <section class="duties-slide" id="duties">
-      <div class="duties-inner" id="dutiesInner">
-
-        <h2 class="duties-title">شرح وظایف فعلی تالارهای منطقه‌ای</h2>
-
-        <div class="duties-cols">
-
-          <!-- اطلاع‌رسانی و نظارت -->
-          <div class="duty-card duty-card-info" id="dutyCardInfo">
-            <h3 class="duty-card-head">اطلاع‌رسانی و نظارت</h3>
-            <ul class="duty-list">
-              <li class="duty-item">پاسخ‌گویی به سهامداران، نهادهای مالی و مراجعین</li>
-              <li class="duty-item">بازرسی از دفاتر کارگزاری‌ها و نهادهای مالی</li>
-              <li class="duty-item">نظارت بر فعالیت‌های کارگزاری‌ها در سطح استان</li>
-              <li class="duty-item">فرهنگ‌سازی و آموزش در زمینه بازار سرمایه</li>
-            </ul>
-          </div>
-
-          <!-- پشتیبانی و گزارش‌دهی -->
-          <div class="duty-card duty-card-support" id="dutyCardSupport">
-            <h3 class="duty-card-head">پشتیبانی و گزارش‌دهی</h3>
-            <ul class="duty-list">
-              <li class="duty-item">شناسایی شرکت‌های متقاضی تأمین مالی</li>
-              <li class="duty-item">پاسخ‌گویی به استعلام مراجع ذیربط</li>
-              <li class="duty-item">دریافت شکایات و گزارش‌های مردمی</li>
-              <li class="duty-item">تهیه گزارش‌های عملکرد</li>
-              <li class="duty-item">انجام امور فنی و پشتیبانی کارگزاری‌ها</li>
-            </ul>
-          </div>
-
-        </div>
-
-        <div class="duties-note" id="dutiesNote">
-          بررسی این شرح وظایف نشان می‌دهد که فعالیت‌های فعلی تالارها عمدتاً در حوزه وظایف پشتیبانی و نظارتی متمرکز است و در سال‌های اخیر با کاهش تعداد دفاتر کارگزاری‌ها در شهرستان‌ها و انتقال بخش بزرگی از تعاملات به سامانه‌های الکترونیکی، بخش قابل توجهی از این وظایف یا حجم کمتری دارد یا قابلیت انجام از مرکز را پیدا کرده است.
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ SLIDE 11 — DIAGNOSIS ============ -->
-    <section class="diag-slide" id="diagnosis">
-      <div class="diag-inner" id="diagInner">
-
-        <div class="diag-header" id="diagHeader">
-          <span class="diag-badge">آسیب‌شناسی</span>
-          <h2 class="diag-title">چرا تالارها به نقطه فعلی رسیده‌اند؟</h2>
-        </div>
-
-        <div class="diag-grid">
-
-          <div class="diag-card" id="diagCard1" data-num="۱" style="--accent:#c9a961">
-            <div class="diag-card-head">
-              <svg class="diag-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="8" y="1.5" width="6" height="4.5" rx="1.2"/>
-                <line x1="11" y1="6" x2="11" y2="9"/>
-                <line x1="3.5" y1="9" x2="18.5" y2="9"/>
-                <line x1="3.5" y1="9" x2="3.5" y2="11"/>
-                <line x1="11"  y1="9" x2="11"  y2="11"/>
-                <line x1="18.5" y1="9" x2="18.5" y2="11"/>
-                <rect x="1"  y="11" width="5" height="4" rx="1"/>
-                <rect x="8.5" y="11" width="5" height="4" rx="1"/>
-                <rect x="16" y="11" width="5" height="4" rx="1"/>
-              </svg>
-              <h3 class="diag-card-title">ماهیت ساختاری مرکز هزینه</h3>
-            </div>
-            <ul class="diag-list">
-              <li class="diag-item">هیچ انگیزه ساختاری برای کارایی هزینه‌ای وجود نداشته</li>
-              <li class="diag-item">نوآوری در خدمات درآمدزا توسعه نیافته</li>
-              <li class="diag-item">فرهنگ سازمانی بر «اجرای وظایف» شکل گرفته، نه «خلق ارزش»</li>
-              <li class="diag-item">فقدان شاخص ارزیابی عملکرد بر اساس درآمدزایی</li>
-            </ul>
-          </div>
-
-          <div class="diag-card" id="diagCard2" data-num="۲" style="--accent:#4d80c4">
-            <div class="diag-card-head">
-              <svg class="diag-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="6" y="1.5" width="10" height="16" rx="2"/>
-                <line x1="9" y1="15" x2="13" y2="15"/>
-                <path d="M2.5 7.5 Q11 4 19.5 7.5"/>
-                <path d="M4.5 10.5 Q11 8 17.5 10.5"/>
-              </svg>
-              <h3 class="diag-card-title">تغییر بنیادین فناوری و کارکرد بازار</h3>
-            </div>
-            <ul class="diag-list">
-              <li class="diag-item">الکترونیکی شدن کامل معاملات بورس</li>
-              <li class="diag-item">گسترش پلتفرم‌های آنلاین کارگزاری برای همه سهامداران</li>
-              <li class="diag-item">تجمیع خدمات مالی در پلتفرم‌های دیجیتال متمرکز</li>
-            </ul>
-          </div>
-
-          <div class="diag-card" id="diagCard3" data-num="۳" style="--accent:#5abf8d">
-            <div class="diag-card-head">
-              <svg class="diag-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="8.5" cy="6" r="3"/>
-                <path d="M2 19c0-3.5 3-5.5 6.5-5.5S15 15.5 15 19"/>
-                <circle cx="16.5" cy="5.5" r="2.2"/>
-                <path d="M16.5 9.5c2.5.3 4 2 4 4.5"/>
-              </svg>
-              <h3 class="diag-card-title">نیروی انسانی نامتناسب با نیازهای امروز</h3>
-            </div>
-            <ul class="diag-list">
-              <li class="diag-item">۴۱٪ پرسنل در موقعیت‌های غیرتخصصی (انتظامات و خدمات)</li>
-              <li class="diag-item">میانگین سنی بالای ۴۰ سال در همه موقعیت‌ها</li>
-              <li class="diag-item">انعطاف محدود برای انتقال یا بازآموزی</li>
-              <li class="diag-item">کمبود تخصص‌های جدید: تحلیل مالی، توسعه کسب‌وکار، فناوری</li>
-            </ul>
-          </div>
-
-          <div class="diag-card" id="diagCard4" data-num="۴" style="--accent:#e07852">
-            <div class="diag-card-head">
-              <svg class="diag-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-                <circle cx="4"  cy="4"  r="2" fill="currentColor" stroke="none"/>
-                <circle cx="18" cy="4"  r="2" fill="currentColor" stroke="none"/>
-                <circle cx="4"  cy="18" r="2" fill="currentColor" stroke="none"/>
-                <circle cx="18" cy="18" r="2" fill="currentColor" stroke="none"/>
-                <circle cx="11" cy="11" r="2" fill="currentColor" stroke="none"/>
-                <line x1="4" y1="4" x2="7" y2="9" stroke-dasharray="2 2" opacity=".4"/>
-                <line x1="18" y1="4" x2="14" y2="9" stroke-dasharray="2 2" opacity=".4"/>
-                <line x1="4" y1="18" x2="8" y2="13" stroke-dasharray="2 2" opacity=".4"/>
-                <line x1="18" y1="18" x2="14" y2="13" stroke-dasharray="2 2" opacity=".4"/>
-              </svg>
-              <h3 class="diag-card-title">پراکندگی و فقدان هم‌افزایی</h3>
-            </div>
-            <ul class="diag-list">
-              <li class="diag-item">ناممکن بودن تخصص‌گرایی در واحدهای ۲–۳ نفره</li>
-              <li class="diag-item">از دست رفتن مزایای مقیاس و هم‌افزایی</li>
-              <li class="diag-item">دشواری مدیریت یکپارچه و نظارت کیفی</li>
-              <li class="diag-item">هزینه‌های ثابت بالا با حجم فعالیت محدود</li>
-              <li class="diag-item">ناتوانی در ارائه خدمات حرفه‌ای متنوع</li>
-            </ul>
-          </div>
-
-        </div>
-
       </div>
     </section>
 
@@ -826,7 +359,7 @@
 
         <!-- Strategic summary -->
         <div class="lit-summary" id="litSummary">
-          به‌بیان دیگر، در حالی که هزینه‌های گزافی برای حفظ شبکه تالارها در استان‌ها صرف می‌شود، یک نیاز واقعی و گسترده در همان مناطق وجود دارد که این شبکه می‌تواند با بازارایی، به‌طور موثر به آن پاسخ دهد.
+          به بیان دیگر فرصت‌های قابل توجهی برای توسعه سواد مالی در سراسر کشور وجود دارد.
         </div>
 
       </div>
@@ -987,6 +520,7 @@
           <button type="button" class="bl-box" data-line="inspect" style="--accent:#5abf8d">بازدید و بازرسی</button>
           <button type="button" class="bl-box" data-line="market"  style="--accent:#e07852">ارائه یکپارچه خدمات بازار سرمایه</button>
           <button type="button" class="bl-box" data-line="finance" style="--accent:#8a6fc4">ایجاد دبیرخانه‌های تامین مالی</button>
+          <button type="button" class="bl-box" data-line="advisory" style="--accent:#3aa9a0">مشاوره و توسعه بنگاه‌های خانوادگی</button>
         </div>
 
         <!-- detail panels — one shown at a time on click -->
@@ -1032,6 +566,17 @@
             <div class="bl-detail-grid">
               <div class="bl-d-item"><b>شناسایی و جذب هدفمند</b><span>اقدامات حرفه‌ای برای شناسایی و جذب شرکت‌های مستعد و دانش‌بنیان به بازار سرمایه</span></div>
               <div class="bl-d-item"><b>اتاق داده مجازی (VDR)</b><span>بستر اطلاعاتی برای شرکت‌های استارتاپی توسط صندوق‌های VC/PE با همکاری اتاق‌های بازرگانی — تسهیل سرمایه‌گذاری و ادغام و تملک (M&amp;A)</span></div>
+            </div>
+          </div>
+
+          <div class="bl-detail" data-line="advisory" style="--accent:#3aa9a0">
+            <div class="bl-detail-grid">
+              <div class="bl-d-item"><b>استقرار و بهبود نظام حاکمیت شرکتی</b><span>طراحی، استقرار و ارزیابی ساختارهای حاکمیت شرکتی، ارتقای شفافیت، پاسخگویی و اثربخشی هیئت‌مدیره و کمیته‌های تخصصی.</span></div>
+              <div class="bl-d-item"><b>بهینه‌سازی ساختار مالی</b><span>طراحی ساختارهای مالی بهینه با هدف ارتقای بهره‌وری سرمایه، مدیریت ریسک، افزایش شفافیت و پایداری مالی.</span></div>
+              <div class="bl-d-item"><b>آماده‌سازی برای تأمین مالی</b><span>آماده‌سازی کسب‌وکار برای جذب سرمایه از طریق اصلاح ساختار، تهیه مستندات، طراحی مدل کسب‌وکار و تدوین بسته‌های سرمایه‌گذاری.</span></div>
+              <div class="bl-d-item"><b>جانشین‌پروری و نسل بعد</b><span>برنامه‌ریزی جانشینی و توانمندسازی نسل دوم و سوم؛ مهم‌ترین دغدغه‌ی شرکت‌های خانوادگی</span></div>
+              <div class="bl-d-item"><b>عضویت و خدمات مستمر</b><span>مدل عضویت سالانه با سطوح متناسب با اندازه‌ی بنگاه؛ دسترسی به رویدادها، شبکه‌ی همتایان و مشاوران تأییدشده</span></div>
+              <div class="bl-d-item"><b>ابزارها، چارچوب‌ها و استانداردها</b><span>ارائه چارچوب‌ها، الگوها، دستورالعمل‌ها و ابزارهای استاندارد در حوزه حاکمیت شرکتی، مدیریت مالی و توسعه سازمانی.</span></div>
             </div>
           </div>
 
@@ -1176,191 +721,41 @@
       </div>
     </section>
 
-    <!-- ============ CHAPTER DIVIDER: جمع‌بندی و راهکارها (dark) ============ -->
-    <section class="chapter-slide" id="chapterConclusion" data-watermark="جمع‌بندی">
-      <div class="chapter-beam" aria-hidden="true"></div>
+    <!-- ============ SLIDE 20 — GLOBAL MODEL ============ -->
+    <section class="gm-slide" id="globalModel">
+      <div class="gm-inner">
 
-      <!-- Crystal convergence visual -->
-      <div class="concl-visual" aria-hidden="true">
-        <svg class="concl-svg" viewBox="0 0 300 300" fill="none">
-          <defs>
-            <radialGradient id="conclGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%"  stop-color="rgba(201,169,97,0.22)"/>
-              <stop offset="100%" stop-color="rgba(201,169,97,0)"/>
-            </radialGradient>
-          </defs>
-          <!-- soft glow background -->
-          <circle cx="150" cy="150" r="140" fill="url(#conclGlow)" class="concl-glow"/>
-          <!-- 8 radial spokes drawing outward from center -->
-          <g class="concl-spokes">
-            <line class="concl-spoke" x1="150" y1="150" x2="150" y2="22"/>
-            <line class="concl-spoke" x1="150" y1="150" x2="243" y2="57"/>
-            <line class="concl-spoke" x1="150" y1="150" x2="278" y2="150"/>
-            <line class="concl-spoke" x1="150" y1="150" x2="243" y2="243"/>
-            <line class="concl-spoke" x1="150" y1="150" x2="150" y2="278"/>
-            <line class="concl-spoke" x1="150" y1="150" x2="57"  y2="243"/>
-            <line class="concl-spoke" x1="150" y1="150" x2="22"  y2="150"/>
-            <line class="concl-spoke" x1="150" y1="150" x2="57"  y2="57"/>
-          </g>
-          <!-- outer ring -->
-          <circle class="concl-ring" cx="150" cy="150" r="115"/>
-          <!-- diamond -->
-          <polygon class="concl-diamond" points="150,94 197,150 150,206 103,150"/>
-          <!-- inner ring -->
-          <circle class="concl-ring-sm" cx="150" cy="150" r="40"/>
-          <!-- nodes at spoke tips -->
-          <g class="concl-nodes">
-            <circle class="concl-node" cx="150" cy="22"  r="4"/>
-            <circle class="concl-node" cx="243" cy="57"  r="4"/>
-            <circle class="concl-node" cx="278" cy="150" r="4"/>
-            <circle class="concl-node" cx="243" cy="243" r="4"/>
-            <circle class="concl-node" cx="150" cy="278" r="4"/>
-            <circle class="concl-node" cx="57"  cy="243" r="4"/>
-            <circle class="concl-node" cx="22"  cy="150" r="4"/>
-            <circle class="concl-node" cx="57"  cy="57"  r="4"/>
-          </g>
-          <!-- center -->
-          <circle class="concl-center-dot"  cx="150" cy="150" r="7"/>
-          <circle class="concl-center-ping" cx="150" cy="150" r="7"/>
-        </svg>
-      </div>
-
-      <div class="chapter-content">
-        <h2 class="chapter-name">جمع‌بندی و راهکارها</h2>
-        <p class="chapter-tagline">مسیر تبدیل تالارهای منطقه‌ای به مراکز مالی</p>
-      </div>
-    </section>
-
-    <!-- ============ SLIDE: SOLUTIONS ============ -->
-    <section class="sol-slide" id="solutionSlide">
-      <div class="sol-inner">
-
-        <div class="sol-header">
-          <span class="sol-kicker">جمع‌بندی</span>
-          <h2 class="sol-title">سه راهکار برای انتقال تالارهای منطقه‌ای</h2>
-          <p class="sol-sub">تالارها ماهیتاً <strong>مرکز هزینه</strong>‌اند · هزینه پرسنلی ۱۰+ سال ادامه دارد · واگذاری به مرکز مالی ایران زمینه خطوط درآمدی جدید را فراهم می‌کند</p>
+        <div class="gm-header">
+          <span class="gm-kicker">الگوی اثبات‌شده‌ی جهانی</span>
+          <h2 class="gm-title">این مدل کجای دنیا اجرا شده است؟</h2>
+          <p class="gm-subtitle">نهادهای مشابه در سطح جهان، با مدل حق عضویت و همین سبد خدمات فعالیت می‌کنند</p>
         </div>
 
-        <div class="sol-cards">
-
-          <div class="sol-card" data-verdict="no">
-            <div class="sol-card-top">
-              <span class="sol-num">۱</span>
-              <span class="sol-verdict sol-verdict-no">کمتر عملی</span>
-            </div>
-            <h3 class="sol-card-title">واگذاری با ساختار فعلی مرکز مالی ایران</h3>
-            <p class="sol-card-desc">سهامداری مساوی ارکان (هرکدام ۲۰٪) و عدم پذیرش تسهیم هزینه از سوی آن‌ها در سنوات اخیر این مسیر را ناممکن می‌کند</p>
+        <div class="gm-cards">
+          <div class="gm-card" style="--tc:#4d80c4">
+            <span class="gm-tag">زیرمجموعه‌ی بورس</span>
+            <b class="gm-card-name">بورس لندن · برنامه ELITE</b>
+            <p class="gm-card-desc">برنامه‌ی ۱۸ ماهه‌ی آماده‌سازی شرکت‌ها برای تأمین مالی و ورود به بازار؛ حق عضویت حدود ۲۰٬۰۰۰ پوند برای هر شرکت. این مدل در لبنان، کویت و عمان نیز عمدتاً برای شرکت‌های خانوادگی اجرا شده است.</p>
           </div>
-
-          <div class="sol-card" data-verdict="maybe">
-            <div class="sol-card-top">
-              <span class="sol-num">۲</span>
-              <span class="sol-verdict sol-verdict-maybe">با ابهام</span>
-            </div>
-            <h3 class="sol-card-title">ساختار جدید · سازمان ۵۰٪ + بورس ۵۰٪</h3>
-            <p class="sol-card-desc">به دلیل ماهیت زیان‌ده و مذاکرات قبلی، اجرایی شدنش با ابهام همراه است</p>
+          <div class="gm-card" style="--tc:#5abf8d">
+            <span class="gm-tag">زیرمجموعه‌ی اتاق بازرگانی</span>
+            <b class="gm-card-name">اتاق بازرگانی دبی · مرکز کسب‌وکارهای خانوادگی</b>
+            <p class="gm-card-desc">زیر نظر مستقیم اتاق بازرگانی دبی؛ ارائه‌ی خدمات حاکمیت شرکتی، جانشین‌پروری، توسعه‌ی رهبری و مشاوره به بنگاه‌های خانوادگی.</p>
           </div>
-
-          <div class="sol-card sol-card-main" data-verdict="yes">
-            <div class="sol-card-top">
-              <span class="sol-num">۳</span>
-              <span class="sol-verdict sol-verdict-yes">پیشنهاد اصلی</span>
-            </div>
-            <h3 class="sol-card-title">مالکیت کنترلی بورس تهران · حداقل ۶۷٪</h3>
-            <p class="sol-card-desc">انتقال سهام سایر ارکان به بورس تهران · تبدیل ۲۱ تالار به ۹ مرکز مالی · ایجاد خطوط جدید درآمدی (آموزش، VDR، بازرسی، توکن، ...)</p>
-            <ul class="sol-card-tags">
-              <li>کاهش هزینه پرسنلی</li>
-              <li>خطوط درآمدی جدید</li>
-              <li>صرفه‌جویی مقیاس</li>
-            </ul>
+          <div class="gm-card" style="--tc:#c9a961">
+            <span class="gm-tag">مدل حق عضویت</span>
+            <b class="gm-card-name">مؤسسه‌ی کسب‌وکار خانوادگی بریتانیا (IFB)</b>
+            <p class="gm-card-desc">عضویت خانواده‌محور با حق عضویت سالانه‌ی ۲٬۰۷۰ تا ۵٬۰۰۰ پوند، متناسب با اندازه‌ی شرکت.</p>
           </div>
-
         </div>
 
-        <div class="sol-note">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L20 6 V12 c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z"/><path d="M9 12 l2 2 4-4"/></svg>
-          کاهش هزینه از طریق تجمیع ساختار + ایجاد درآمد از خطوط کسب‌وکار جدید = کاهش تدریجی بار مالی بر بورس تهران
+        <div class="gm-insight">
+          ۷۰٪ شرکت‌های خانوادگی در گذار از نسل اول به دوم شکست می‌خورند و تنها حدود ۱۰٪ به نسل سوم می‌رسند — یعنی نیاز واقعی و گسترده‌ای به این خدمات وجود دارد.
         </div>
 
-      </div>
-    </section>
-
-    <!-- ============ SLIDE: ROADMAP ============ -->
-    <section class="rm-slide" id="roadmapSlide">
-      <div class="rm-inner">
-
-        <div class="rm-header">
-          <span class="rm-kicker">نقشه راه اجرایی</span>
-          <h2 class="rm-title">اجرای طرح در چهار مرحله</h2>
-          <p class="rm-sub">اجرا بر اساس چهار مرحله اصلی پیش‌بینی می‌شود</p>
-        </div>
-
-        <div class="rm-phases">
-          <!-- vertical connector line -->
-          <div class="rm-line" aria-hidden="true"></div>
-
-          <div class="rm-phase" style="--pc:#c9a961; --pc-dim:rgba(201,169,97,0.15)">
-            <div class="rm-label">
-              <span class="rm-phase-num">۱</span>
-              <span class="rm-phase-name">آمادگی</span>
-            </div>
-            <div class="rm-node-wrap" aria-hidden="true"><div class="rm-node"></div></div>
-            <div class="rm-content">
-              <span class="rm-time">شش ماه نخست</span>
-              <ul class="rm-items">
-                <li>مطالعات تفصیلی و تدوین طرح جامع</li>
-                <li>تنظیم ساختار حقوقی انتقال</li>
-                <li>تامین منابع و تصویب نهایی</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="rm-phase" style="--pc:#3a7bd5; --pc-dim:rgba(58,123,213,0.15)">
-            <div class="rm-label">
-              <span class="rm-phase-num">۲</span>
-              <span class="rm-phase-name">پایلوت</span>
-            </div>
-            <div class="rm-node-wrap" aria-hidden="true"><div class="rm-node"></div></div>
-            <div class="rm-content">
-              <span class="rm-time">سال نخست تا دوم</span>
-              <ul class="rm-items">
-                <li>راه‌اندازی ۳ مرکز پایلوت در اصفهان، تبریز و مشهد</li>
-                <li>آزمون مدل کسب‌وکار و اصلاح فرایندها</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="rm-phase" style="--pc:#5abf8d; --pc-dim:rgba(90,191,141,0.15)">
-            <div class="rm-label">
-              <span class="rm-phase-num">۳</span>
-              <span class="rm-phase-name">گسترش</span>
-            </div>
-            <div class="rm-node-wrap" aria-hidden="true"><div class="rm-node"></div></div>
-            <div class="rm-content">
-              <span class="rm-time">سال دوم تا چهارم</span>
-              <ul class="rm-items">
-                <li>راه‌اندازی ۶ مرکز باقی‌مانده</li>
-                <li>تطبیق درس‌آموخته‌های پایلوت در مراکز جدید</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="rm-phase" style="--pc:#8a8fa8; --pc-dim:rgba(138,143,168,0.15)">
-            <div class="rm-label">
-              <span class="rm-phase-num">۴</span>
-              <span class="rm-phase-name">تثبیت</span>
-            </div>
-            <div class="rm-node-wrap" aria-hidden="true"><div class="rm-node"></div></div>
-            <div class="rm-content">
-              <span class="rm-time">سال چهارم به بعد</span>
-              <ul class="rm-items">
-                <li>ارزیابی عملکرد و بهبود مستمر</li>
-                <li>توسعه پیشرفته خدمات</li>
-                <li>پایداری مالی مراکز</li>
-              </ul>
-            </div>
-          </div>
-
+        <div class="gm-result">
+          <span class="gm-result-tag">تمایز ما</span>
+          <span class="gm-result-text">برخلاف اتاق‌ها و انجمن‌های صرفاً مشاوره‌ای، ما به‌عنوان زیرمجموعه‌ی بورس، بنگاه خانوادگی را قدم‌به‌قدم از حاکمیت ضعیف تا آمادگی برای جذب سرمایه و ورود به بازار سرمایه می‌رسانیم.</span>
         </div>
 
       </div>
@@ -1422,6 +817,6 @@
 
   <script src="mapdata.js"></script>
   <script src="hrdata.js"></script>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

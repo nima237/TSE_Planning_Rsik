@@ -5008,6 +5008,194 @@ body.theme-light .fn-ch { border-color: rgba(184, 146, 58, 0.3); }
   .rm-phase-name { font-size: 0.66rem; }
 }
 
+/* ============================================
+   Slide 20 — Global Model (navy theme)
+   ============================================ */
+.gm-slide {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 110px 40px 40px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  overflow: hidden;
+}
+
+.gm-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 1020px;
+}
+
+.gm-header {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.55s var(--easing), transform 0.55s var(--easing);
+}
+.gm-slide.play .gm-header { opacity: 1; transform: translateY(0); }
+
+.gm-kicker {
+  display: inline-block;
+  padding: 3px 14px;
+  background: rgba(201, 169, 97, 0.16);
+  border: 1px solid rgba(201, 169, 97, 0.4);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold-300);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.gm-title {
+  font-size: clamp(1rem, 1.85vw, 1.4rem);
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.96);
+  margin: 0 0 5px;
+  line-height: 1.4;
+}
+
+.gm-subtitle {
+  font-size: 0.83rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+
+.gm-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.gm-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 3px solid var(--tc, #c9a961);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s var(--easing), transform 0.55s var(--easing),
+              box-shadow 0.25s var(--easing);
+}
+.gm-card:hover {
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--tc, #c9a961) 18%, transparent);
+  border-color: color-mix(in srgb, var(--tc, #c9a961) 30%, rgba(255,255,255,0.09));
+}
+.gm-slide.play .gm-card:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.25s; }
+.gm-slide.play .gm-card:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.42s; }
+.gm-slide.play .gm-card:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.59s; }
+
+.gm-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  background: color-mix(in srgb, var(--tc, #c9a961) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc, #c9a961) 42%, transparent);
+  border-radius: 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--tc, #c9a961);
+  letter-spacing: 0.3px;
+  align-self: flex-start;
+}
+
+.gm-card-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.45;
+  display: block;
+}
+
+.gm-card-desc {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.56);
+  line-height: 1.65;
+  margin: 0;
+  flex: 1;
+}
+
+.gm-insight {
+  padding: 12px 16px;
+  background: rgba(201, 169, 97, 0.10);
+  border: 1px solid rgba(201, 169, 97, 0.24);
+  border-right: 3px solid var(--gold-400);
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.85;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s var(--easing) 0.8s, transform 0.6s var(--easing) 0.8s;
+}
+.gm-slide.play .gm-insight { opacity: 1; transform: translateY(0); }
+
+.gm-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(90deg,
+              rgba(201, 169, 97, 0.05),
+              rgba(201, 169, 97, 0.14),
+              rgba(201, 169, 97, 0.05));
+  border: 1px solid rgba(201, 169, 97, 0.32);
+  border-radius: 10px;
+  padding: 10px 18px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s var(--easing) 1.0s, transform 0.6s var(--easing) 1.0s;
+}
+.gm-slide.play .gm-result { opacity: 1; transform: translateY(0); }
+
+.gm-result-tag {
+  background: var(--gold-400);
+  color: var(--navy-700);
+  font-weight: 900;
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.4px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.gm-result-text {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.55;
+}
+
+@media (max-width: 860px) {
+  .gm-slide { padding: 90px 16px 24px; }
+  .gm-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .gm-slide    { padding: 86px 14px 18px; }
+  .gm-inner    { gap: 14px; }
+  .gm-title    { font-size: 0.96rem; }
+  .gm-subtitle { font-size: 0.73rem; }
+  .gm-cards    { gap: 10px; }
+  .gm-card     { padding: 13px 13px 12px; gap: 7px; }
+  .gm-card-name { font-size: 0.83rem; }
+  .gm-card-desc { font-size: 0.73rem; }
+  .gm-insight  { font-size: 0.76rem; }
+  .gm-result   { padding: 7px 12px; flex-wrap: wrap; gap: 6px; }
+  .gm-result-text { font-size: 0.72rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
